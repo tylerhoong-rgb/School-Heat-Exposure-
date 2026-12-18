@@ -107,7 +107,7 @@ function paintDay(ms = 0) {
   $('#scrub').value = t; const dt = D.dateOf(S.year, t); $('#scrub').setAttribute('aria-valuetext', D.fmtDate(dt)); $('#mv-date').textContent = D.fmtDate(dt, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); $('#mv-say').textContent = n ? `${n.toLocaleString()} ${n === 1 ? 'school' : 'schools'} reached ${S.thr}° that day.` : `No school reached ${S.thr}° that day.`;
 }
 function stopMovie() { cancelAnimationFrame(S.film); S.film = 0; $('#mv-play').textContent = 'Play'; }
-function playMovie() { if (S.film) return stopMovie(); if (!mv) return; if (S.day >= mv.D - 1) S.day = 0; $('#mv-play').textContent = 'Stop'; let last = 0; const f = t => { if (S.page !== 'movie') return stopMovie(); if (t - last > 105) { last = t; if (S.day >= mv.D - 1) return stopMovie(); S.day++; paintDay(105); } S.film = requestAnimationFrame(f); }; S.film = requestAnimationFrame(f); }
+function playMovie() { if (S.film) return stopMovie(); if (!mv) return; if (S.day >= mv.D - 1) S.day = 0; $('#mv-play').textContent = 'Stop'; let last = 0; const f = t => { if (S.page !== 'movie') return stopMovie(); if (t - last > (map.q > 1 ? 160 : 105)) { last = t; if (S.day >= mv.D - 1) return stopMovie(); S.day++; paintDay(map.q > 1 ? 0 : 105); } S.film = requestAnimationFrame(f); }; S.film = requestAnimationFrame(f); }
 
 // ---------- pages
 function go(p) {
