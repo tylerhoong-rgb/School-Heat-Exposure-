@@ -12,6 +12,17 @@ Dataset is also avaiable at https://www.kaggle.com/datasets/jiahehuang1/californ
 
 An interactive heat map for kids, built from this dataset. Every school is an ice pop, and hot days melt it. It includes school search, yearly and day-by-day maps, projections, school comparisons, games, and a methods page for adults. The code is in [`melt-map/`](https://github.com/tylerhoong-rgb/School-Heat-Exposure-/tree/main/melt-map), and the live site is published from [nothing17777/melt-map](https://github.com/nothing17777/melt-map).
 
+## Credits
+
+- **[nothing17777](https://github.com/nothing17777)**: the Melt Map website
+- **[RaftlyH](https://github.com/RaftlyH)**: the [Kaggle dataset](https://www.kaggle.com/datasets/jiahehuang1/california-school-heat-exposure-data) and contributions to this project
+- **[tylerhoong-rgb](https://github.com/tylerhoong-rgb)**: the School Heat Exposure repository
+
+**Project repositories**
+
+- [School-Heat-Exposure](https://github.com/tylerhoong-rgb/School-Heat-Exposure-): the data, methods and dashboard
+- [melt-map](https://github.com/nothing17777/melt-map): the website, live at https://nothing17777.github.io/melt-map/
+
 ## Interactive dashboard
 
 Run the local server from the repository folder:

@@ -42,6 +42,17 @@ Temperatures are modeled outdoor air, August to June, weekends and holidays incl
 | `js/game.js`, `js/yard.js`, `js/jar.js` | The games and the stick collection |
 | `js/grown.js` | The grown-ups' page |
 
+## Credits
+
+- **[nothing17777](https://github.com/nothing17777)**: the Melt Map website
+- **[RaftlyH](https://github.com/RaftlyH)**: the [Kaggle dataset](https://www.kaggle.com/datasets/jiahehuang1/california-school-heat-exposure-data) and contributions to this project
+- **[tylerhoong-rgb](https://github.com/tylerhoong-rgb)**: the School Heat Exposure repository
+
+**Project repositories**
+
+- [School-Heat-Exposure](https://github.com/tylerhoong-rgb/School-Heat-Exposure-): the data, methods and dashboard
+- [melt-map](https://github.com/nothing17777/melt-map): the website, live at https://nothing17777.github.io/melt-map/
+
 ## Ideas borrowed from
 
 [Nicky Case's explorables](https://github.com/ncase) (data with faces), [The Pudding](https://pudding.cool/) (open with one question), [earth.nullschool.net](https://github.com/cambecc/earth) (let the map fill the screen). No code was copied from them.
