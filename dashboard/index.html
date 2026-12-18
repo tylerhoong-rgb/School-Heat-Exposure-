@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b2a">
+  <title>California School Heat Atlas</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell masthead">
+      <a class="brand" href="./" aria-label="California School Heat Atlas home">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 25h20M8 21h16M12 17a4 4 0 1 1 8 0M16 6v3M8 10l2 2m14-2-2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <span>School Heat Atlas</span>
+      </a>
+      <a class="method-link" href="#methods">Data &amp; methods <span aria-hidden="true">↘</span></a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div class="kicker"><span></span> CALIFORNIA PUBLIC ELEMENTARY SCHOOLS</div>
+      <h1 id="title">School heat exposure</h1>
+      <p>Explore how often schools face high temperatures today and how that could change by midcentury.</p>
+    </section>
+
+    <section class="filters" aria-label="Dashboard filters">
+      <div class="field mode-field"><span id="mode-label">Temperature view</span>
+        <div class="segmented" role="group" aria-labelledby="mode-label">
+          <button id="observed" aria-pressed="true">Historical</button><button id="projected" aria-pressed="false">Projected</button>
+        </div>
+      </div>
+      <label class="field"><span id="period-label">School year</span><select id="period"></select></label>
+      <label class="field" id="source-field"><span>Data source</span><select id="source"><option value="prism">PRISM</option><option value="daymet">Daymet</option></select></label>
+      <label class="field"><span>Hot day threshold</span><select id="threshold"><option value="90">90°F or higher</option><option value="95" selected>95°F or higher</option><option value="100">100°F or higher</option></select></label>
+      <label class="field"><span>County</span><select id="county"><option value="">All counties</option></select></label>
+    </section>
+    <p id="status" class="status" role="status">Loading statewide school data…</p>
+
+    <section class="stats" aria-label="Summary for the current filters">
+      <article><span>Schools in view</span><strong id="school-count">—</strong><small id="county-count">—</small></article>
+      <article><span>Average hot days</span><strong id="average">—</strong><small id="average-caption">Across schools in view</small></article>
+      <article><span>Schools with 20+ hot days</span><strong id="high-count">—</strong><small id="high-share">—</small></article>
+    </section>
+
+    <div class="workspace">
+      <section class="panel map-panel" aria-labelledby="map-heading">
+        <div class="panel-head"><div><h2 id="map-heading">California heat map</h2><p id="map-description">County shading shows the average across school locations.</p></div>
+          <div class="segmented layers" aria-label="Map layer" role="group"><button id="counties" aria-pressed="true">Counties</button><button id="schools" aria-pressed="false">Schools</button></div>
+        </div>
+        <div class="map-wrap" id="map-wrap">
+          <canvas id="map" tabindex="0" aria-label="California heat map. Use arrow keys to pan, plus and minus to zoom, or use Find a school next to the map."></canvas>
+          <div class="zoom" aria-label="Map controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset map view">⌂</button></div>
+          <div class="legend"><b id="legend-title">Average hot days</b><div id="legend-bins" class="legend-bins"></div></div>
+          <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+          <small class="map-credit">Boundaries: U.S. Census Bureau</small>
+        </div>
+      </section>
+
+      <aside class="panel explore" aria-labelledby="explore-heading">
+        <div class="panel-head"><div><h2 id="explore-heading">Explore schools</h2><p>Search by school name or CDS code.</p></div></div>
+        <div class="side-content">
+          <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><input id="search" type="search" placeholder="Find a school" aria-label="Find a school"></label>
+          <section id="details" aria-live="polite"></section>
+          <div class="list-header"><h3 id="list-title">Highest exposure</h3><span>HOT DAYS</span></div>
+          <div class="school-list" id="results"></div>
+        </div>
+      </aside>
+    </div>
+
+    <details id="methods" class="panel methods">
+      <summary>Data &amp; methods</summary>
+      <p>Historical values are derived from modeled outdoor daily maximum temperatures in PRISM and Daymet. Counts cover August through June, including weekends and holidays. Partial school years show the available dates. County values average school locations equally. School coordinates describe the current school roster.</p>
+      <p>Planning projections combine historical PRISM daily temperatures with monthly changes from three Cal-Adapt LOCA2 climate models. The map uses each school’s median result. School details show the range across the three models. The held-out historical check usually favored unchanged historical averages for hot-day counts.</p>
+      <p>Sources: <a href="https://prism.oregonstate.edu/data/">PRISM</a> · <a href="https://daymet.ornl.gov/">Daymet</a> · <a href="https://analytics.cal-adapt.org/data-tools/data-documentation/climate-model-sims.html">Cal-Adapt</a> · <a href="https://www.cde.ca.gov/ds/si/ds/pubschls.asp">California Department of Education</a> · <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html">U.S. Census Bureau</a></p>
+    </details>
+  </main>
+</body>
+</html>

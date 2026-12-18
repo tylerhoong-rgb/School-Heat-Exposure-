@@ -2,7 +2,19 @@
 
 A historical temperature and school-demographics database for **5,842 active California public elementary schools**, covering **school years 2014–15 through 2024–25**. The project converts daily PRISM and Daymet temperatures into school-level heat metrics and links them to matching annual enrollment, race/ethnicity and student poverty data.
 
-See [data/BUILD_REPORT.md](data/BUILD_REPORT.md) for the verified data counts and coverage, [HISTORICAL_DATA.md](HISTORICAL_DATA.md) for methods and limitations, and [data/demographics/join_coverage.csv](data/demographics/join_coverage.csv) for annual demographic match rates.
+See [data/BUILD_REPORT.md](../data/BUILD_REPORT.md) for the verified data counts and coverage, [HISTORICAL_DATA.md](HISTORICAL_DATA.md) for methods and limitations, and [data/demographics/join_coverage.csv](../data/demographics/join_coverage.csv) for annual demographic match rates.
+
+## Interactive dashboard
+
+Run the local server from the repository folder:
+
+```powershell
+py -m http.server 8000 --bind 127.0.0.1 --directory dashboard
+```
+
+Open [http://localhost:8000](http://localhost:8000) and use the school year, data source, threshold and county filters. The map switches between county averages and individual schools. Search by school name or CDS code to open the school details. On macOS/Linux, use `python3` in place of `py`.
+
+The checked-in browser assets include all 5,842 schools and work offline once the repository is downloaded. The app serves static files and requires no database server. To regenerate the assets after updating the source tables, install the project requirements and `pyshp`, then run `python dashboard/build_data.py`. The exporter uses the U.S. Census Bureau’s 2025 cartographic county boundaries. Point selection is also available through the search list and the map supports keyboard panning and zooming.
 
 ## Included data
 
@@ -81,7 +93,7 @@ The [projection methods and comparison](PROJECTIONS.md) describe the custom PRIS
 
 ## Recent PRISM coverage
 
-Daily PRISM coverage continues from July 1, 2025 through December 16, 2026 for all 5,842 schools. Query these temperatures through `daily_temperature` with `source = 'PRISM-4km-bulk'`. The [validation report](data/recent_prism/validation.json) records the downloaded responses, file checksums, and coverage. PRISM revises recent grids for about six months. See the [provider update calendar](https://prism.oregonstate.edu/calendar/).
+Daily PRISM coverage continues from July 1, 2025 through December 16, 2026 for all 5,842 schools. Query these temperatures through `daily_temperature` with `source = 'PRISM-4km-bulk'`. The [validation report](../data/recent_prism/validation.json) records the downloaded responses, file checksums, and coverage. PRISM revises recent grids for about six months. See the [provider update calendar](https://prism.oregonstate.edu/calendar/).
 
 The `recent_prism_heat_metrics` view includes heat metrics at 90°F, 95°F and 100°F for 2025–26 and for the observed portion of 2026–27. The `observed_through` and `complete_school_year` fields identify partial results. The windows use August through June, including weekends and holidays.
 
