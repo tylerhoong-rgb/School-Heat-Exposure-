@@ -6,6 +6,12 @@ See [data/BUILD_REPORT.md](../data/BUILD_REPORT.md) for the verified data counts
 
 Dataset is also avaiable at https://www.kaggle.com/datasets/jiahehuang1/california-school-heat-exposure-data
 
+## Melt Map: the interactive website
+
+**https://nothing17777.github.io/melt-map/**
+
+An interactive heat map for kids, built from this dataset. Every school is an ice pop, and hot days melt it. It includes school search, yearly and day-by-day maps, projections, school comparisons, games, and a methods page for adults. Source: [nothing17777/melt-map](https://github.com/nothing17777/melt-map).
+
 ## Interactive dashboard
 
 Run the local server from the repository folder:
