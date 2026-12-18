@@ -4,6 +4,8 @@ A historical temperature and school-demographics database for **5,842 active Cal
 
 See [data/BUILD_REPORT.md](../data/BUILD_REPORT.md) for the verified data counts and coverage, [HISTORICAL_DATA.md](HISTORICAL_DATA.md) for methods and limitations, and [data/demographics/join_coverage.csv](../data/demographics/join_coverage.csv) for annual demographic match rates.
 
+Dataset is also avaiable at https://www.kaggle.com/datasets/jiahehuang1/california-school-heat-exposure-data
+
 ## Interactive dashboard
 
 Run the local server from the repository folder:
