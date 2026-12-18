@@ -1,5 +1,7 @@
 # Completed historical database
 
+The subsequent PRISM update continues daily coverage from July 1, 2025 through December 16, 2026. See the [recent PRISM validation report](recent_prism/validation.json) for the additional coverage.
+
 Built December 17, 2026. All temperature values are from downloaded public provider responses. The historical database is complete for the fixed current-school cohort and each source's supplied calendar.
 
 | Item | Verified count/coverage |

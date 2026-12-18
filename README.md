@@ -75,9 +75,20 @@ To recalculate only the metrics and validate already-collected data:
 - The current school cohort uses CDE elementary-school codes 60/61, including charters. K–12 combination schools are a separate category. School locations and administrative addresses are not individual student exposures.
 - Heat metrics describe modeled outdoor air temperature, not classroom conditions, pavement temperatures, heat index or WBGT. The exploratory thresholds are not school closure criteria.
 
-## Earlier snapshot and recent collection
+## Recent PRISM coverage
 
-`data/heat.sqlite`, `data/historical_metrics.csv`, and `data/recent_metrics.csv` are the original September 1–7, 2024 and December 14–16, 2026 verification snapshot. They remain available for the smaller SQLite learning workflow. See [SNAPSHOT_PIPELINE.md](SNAPSHOT_PIPELINE.md) for its commands. They do not contain the full historical backfill.
+Daily PRISM coverage continues from July 1, 2025 through December 16, 2026 for all 5,842 schools. Query these temperatures through `daily_temperature` with `source = 'PRISM-4km-bulk'`. The [validation report](data/recent_prism/validation.json) records the downloaded responses, file checksums, and coverage. PRISM revises recent grids for about six months. See the [provider update calendar](https://prism.oregonstate.edu/calendar/).
+
+The `recent_prism_heat_metrics` view includes heat metrics at 90°F, 95°F and 100°F for 2025–26 and for the observed portion of 2026–27. The `observed_through` and `complete_school_year` fields identify partial results. The windows use August through June, including weekends and holidays.
+
+```powershell
+.venv\Scripts\python historical_database.py --sql "SELECT school_year, observed_through, complete_school_year, COUNT(*) FROM recent_prism_heat_metrics GROUP BY ALL"
+.venv\Scripts\python recent_prism.py --end 2026-12-16
+```
+
+The collection command uses its date-specific cache. To retrieve updated PRISM releases for the same period, run it with a fresh `--cache` directory. For a later update, use the latest published date as `--end`.
+
+The [original SQLite verification snapshot](SNAPSHOT_PIPELINE.md) remains available for the smaller learning workflow.
 
 ## Sources
 

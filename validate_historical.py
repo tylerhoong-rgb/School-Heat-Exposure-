@@ -9,7 +9,7 @@ from historical_database import ROOT,open_database,SOURCES,period_counts
 
 
 def main():
-    db=open_database()
+    db=open_database(include_recent=False)
     report={'study_start':'2014-08-01','study_end':'2025-06-30','schools':5842,
             'school_years':11,'sources':{},'checks':{}}
     gregorian=(date(2025,6,30)-date(2014,8,1)).days+1
@@ -54,6 +54,8 @@ def main():
         'temperature_pair_order','annual_key_uniqueness','heat_count_bounds','demographic_join_cardinality','frpm_count_bounds']}
     files=[]
     for p in sorted((ROOT/'data').rglob('*.parquet')):
+        if p.parent == ROOT/'data/recent_prism':
+            continue
         files.append(dict(path=str(p.relative_to(ROOT)),bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
     report['parquet_files']=files
     (ROOT/'data/historical_validation.json').write_text(json.dumps(report,indent=2))

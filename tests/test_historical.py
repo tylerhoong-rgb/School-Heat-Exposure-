@@ -23,6 +23,15 @@ def test_prism_detects_incomplete_batch():
         parse_prism(raw,['p1'],'2020-01-01','2020-01-02')
 
 
+def test_prism_keeps_dates_after_historical_period():
+    raw = (b'Grid Cell Interpolation: Off\n'
+           b'Name,Longitude,Latitude,Date,tmin (degrees C),tmax (degrees C)\n'
+           b'p1,0,0,2026-12-16,10,20\n')
+    result = parse_prism(raw, ['p1'], '2026-12-16', '2026-12-16')
+    assert result.date.tolist() == [pd.Timestamp('2026-12-16')]
+    assert result.tmax_c.tolist() == [20]
+
+
 def test_old_enrollment_uses_combined_without_primary_double_count(tmp_path):
     p=tmp_path/'old.txt'
     p.write_text('ACADEMIC_YEAR\tCDS_CODE\tENR_TYPE\tRACE_ETHNICITY\tGENDER\tENR_TOTAL\n'

@@ -101,8 +101,8 @@ def parse_daymet(raw,cell):
     return clean(out)
 
 
-def clean(out):
-    out=out[(out.date>=pd.Timestamp(START))&(out.date<=pd.Timestamp(END))].copy()
+def clean(out, start=START, end=END):
+    out=out[(out.date>=pd.Timestamp(start))&(out.date<=pd.Timestamp(end))].copy()
     for name in ['tmin_c','tmax_c']:
         out.loc[~out[name].between(-90,65),name]=np.nan
     invalid=out.tmin_c>out.tmax_c
@@ -139,17 +139,25 @@ def parse_prism(raw,expected_cells,start,end):
     expected_dates=set(pd.date_range(start,end))
     if set(f.date)!=expected_dates:raise ValueError('PRISM date coverage does not match request')
     if f.duplicated(['cell_id','date']).any():raise ValueError('Duplicate PRISM cell/date')
-    return clean(f[['cell_id','date','tmin_c','tmax_c']])
+    if any('Grid Cell Interpolation: On' in line for line in lines[:i]):
+        raise ValueError('PRISM response unexpectedly uses interpolation')
+    return clean(f[['cell_id','date','tmin_c','tmax_c']], start, end)
 
 
-def collect_prism(cache,workers=1):
+def prism_jobs(first_day, last_day):
     cells=pd.read_csv(ROOT/'data/school_cells.csv',dtype={'school_id':str})
     cells=cells[cells.source=='PRISM-4km-bulk'].drop_duplicates('cell_id').sort_values('cell_id')
-    jobs=[]
-    for year in YEARS:
-        start=max(START,date(year,1,1));end=min(END,date(year,12,31))
-        for n,offset in enumerate(range(0,len(cells),500)):
-            jobs.append((year,n,start,end,cells.iloc[offset:offset+500]))
+    if first_day > last_day:
+        raise ValueError('PRISM start date must precede or equal the end date')
+    for year in range(first_day.year,last_day.year+1):
+        start=max(first_day,date(year,1,1))
+        end=min(last_day,date(year,12,31))
+        for batch,offset in enumerate(range(0,len(cells),500)):
+            yield year,batch,start,end,cells.iloc[offset:offset+500]
+
+
+def collect_prism(cache,workers=1,first_day=START,last_day=END):
+    jobs=list(prism_jobs(first_day,last_day))
     target=cache/'prism';target.mkdir(parents=True,exist_ok=True)
     def job(item):
         year,n,start,end,chunk=item;path=target/f'{year}_{n:02}.csv.gz'

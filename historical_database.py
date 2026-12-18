@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parent
 SOURCES=['PRISM-4km-bulk','Daymet-V4R1']
 
 
-def open_database(root=ROOT):
+def open_database(root=ROOT, *, include_recent=True):
     root=Path(root).resolve()
     db=duckdb.connect();db.execute('SET threads=2')
     schools=pd.read_csv(root/'data/schools.csv',dtype={'school_id':str})
@@ -23,6 +23,10 @@ def open_database(root=ROOT):
     for source in SOURCES:
         path=str(root/'data/historical'/source/'*.parquet').replace("'","''")
         views.append(f"SELECT '{source}' AS source,* FROM read_parquet('{path}')")
+    recent_path=root/'data/recent_prism/temperature.parquet'
+    if include_recent and recent_path.exists():
+        path=str(recent_path).replace("'","''")
+        views.append(f"SELECT '{SOURCES[0]}' AS source,* FROM read_parquet('{path}')")
     db.execute('CREATE VIEW grid_daily AS '+' UNION ALL '.join(views))
     db.execute('''CREATE VIEW daily_temperature AS
         SELECT m.school_id,g.source,g.date,g.tmin_c,g.tmax_c
@@ -36,6 +40,10 @@ def open_database(root=ROOT):
         db.execute('''CREATE VIEW school_heat_profiles AS
             SELECT h.*,d.* EXCLUDE(school_id,school_year)
             FROM annual_heat_metrics h LEFT JOIN annual_demographics d USING(school_id,school_year)''')
+    recent_metrics=root/'data/recent_prism/school_heat_metrics.parquet'
+    if include_recent and recent_metrics.exists():
+        path=str(recent_metrics).replace("'","''")
+        db.execute(f"CREATE VIEW recent_prism_heat_metrics AS SELECT * FROM read_parquet('{path}')")
     return db
 
 

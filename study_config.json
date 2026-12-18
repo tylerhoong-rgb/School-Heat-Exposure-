@@ -18,8 +18,10 @@
   },
   "recent_layer": {
     "start": "2025-07-01",
-    "end": "latest available PRISM day",
-    "complete_year_comparison": false
+    "end": "2026-12-16",
+    "complete_year_comparison": false,
+    "source": "PRISM-4km-bulk",
+    "validation": "data/recent_prism/validation.json"
   },
   "status": "Completed historical PRISM and Daymet collection, annual demographics, heat metrics and shared-date source comparisons. See data/historical_validation.json for actual validated counts. Original ten-date SQLite snapshot is retained separately.",
   "historical_database": "Parquet tables opened through historical_database.open_database()"
