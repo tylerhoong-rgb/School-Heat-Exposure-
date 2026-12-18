@@ -1,0 +1,12 @@
+{
+  "date": "2024-09-01",
+  "variable": "tmax",
+  "locations": 500,
+  "max_absolute_difference_c": 0.04999999999999716,
+  "acceptance_limit_c": 0.051,
+  "result": "passed",
+  "reference_archive_sha256": "2180212178bf436d0c99aba5fac64d5b5d3bf9e6a280dcaa35e88d415680b1b7",
+  "bulk_response": "2024_00.csv.gz",
+  "reference_url": "https://services.nacse.org/prism/data/get/us/4km/tmax/20240901",
+  "interpretation": "Bulk endpoint rounds to 0.1 Celsius; compare with full precision cell values using original school coordinates."
+}

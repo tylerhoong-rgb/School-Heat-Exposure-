@@ -1,0 +1,188 @@
+{
+  "study_start": "2014-08-01",
+  "study_end": "2025-06-30",
+  "schools": 5842,
+  "school_years": 11,
+  "sources": {
+    "PRISM-4km-bulk": {
+      "grid_day_rows": 8340804,
+      "locations": 2092,
+      "first_date": "2014-08-01",
+      "last_date": "2025-06-30",
+      "missing_tmax": 0,
+      "missing_tmin": 0,
+      "inverted_pairs": 0,
+      "expected_dates_per_location": 3987,
+      "school_day_rows": 23292054
+    },
+    "Daymet-V4R1": {
+      "grid_day_rows": 23174928,
+      "locations": 5817,
+      "first_date": "2014-08-01",
+      "last_date": "2025-06-30",
+      "missing_tmax": 0,
+      "missing_tmin": 0,
+      "inverted_pairs": 0,
+      "expected_dates_per_location": 3984,
+      "school_day_rows": 23274528
+    }
+  },
+  "checks": {
+    "date_coverage": "passed",
+    "grid_date_uniqueness": "passed",
+    "school_date_coverage": "passed",
+    "temperature_pair_order": "passed",
+    "annual_key_uniqueness": "passed",
+    "heat_count_bounds": "passed",
+    "demographic_join_cardinality": "passed",
+    "frpm_count_bounds": "passed"
+  },
+  "annual_heat_metric_rows": 385572,
+  "annual_demographic_rows": 64262,
+  "joined_profile_rows": 385572,
+  "cross_source_comparison_rows": 192786,
+  "demographic_missing_frpm_rows": 1893,
+  "source_complete_school_metric_rows": 385572,
+  "parquet_files": [
+    {
+      "path": "data/annual_heat_metrics.parquet",
+      "bytes": 6327398,
+      "sha256": "ca506951795572fa6819c81cb77d1e50b4993fc4870bbb643d28d27eef2d1abe"
+    },
+    {
+      "path": "data/demographics/annual_demographics.parquet",
+      "bytes": 4139429,
+      "sha256": "0cd4385aa23e219bb53f7914b5710c54b94c4540c335d7ad0025bfd91d8bbf6a"
+    },
+    {
+      "path": "data/historical/Daymet-V4R1/2014.parquet",
+      "bytes": 2998088,
+      "sha256": "f19c33d5d958e9477c2c36457793e54953979c4784f0df49b3b86ba6b896dea4"
+    },
+    {
+      "path": "data/historical/Daymet-V4R1/2015.parquet",
+      "bytes": 7219245,
+      "sha256": "2d41c3c0cd20e0493746f82ce9777c7ae0dc7b89051e47e6447df139561ceb6b"
+    },
+    {
+      "path": "data/historical/Daymet-V4R1/2016.parquet",
+      "bytes": 7158730,
+      "sha256": "46d449837fa21ebdb3c69a5b8aa0cf070cbd021f14ee03376ae05e4430d6e3d5"
+    },
+    {
+      "path": "data/historical/Daymet-V4R1/2017.parquet",
+      "bytes": 7333064,
+      "sha256": "b53043291117e6ab9b946bb121df96d29184dacb26f81977448eac68e17a7b53"
+    },
+    {
+      "path": "data/historical/Daymet-V4R1/2018.parquet",
+      "bytes": 7216314,
+      "sha256": "dbcfda0cc14cf7d951dee084e137fdeb167243bd1dab9fe1582a5f0b23602917"
+    },
+    {
+      "path": "data/historical/Daymet-V4R1/2019.parquet",
+      "bytes": 7231549,
+      "sha256": "3cb694a99a277e2e0acd83b3d92c74f64e719687f1cdaf88632403425a146f6d"
+    },
+    {
+      "path": "data/historical/Daymet-V4R1/2020.parquet",
+      "bytes": 7307659,
+      "sha256": "560726a8bfdf4275eb798eeb1a17bf1a96b01e77335dc0251d42d100a5bcafed"
+    },
+    {
+      "path": "data/historical/Daymet-V4R1/2021.parquet",
+      "bytes": 7346087,
+      "sha256": "16a759b8c903ec7f891405624dcfb41a8be8e60afce4df66915965b3a6d884b1"
+    },
+    {
+      "path": "data/historical/Daymet-V4R1/2022.parquet",
+      "bytes": 7387295,
+      "sha256": "22b4efbf776086dac10f15f4fbe0ee38ecb960f6f2bfa6e5465d0dd7729b2f27"
+    },
+    {
+      "path": "data/historical/Daymet-V4R1/2023.parquet",
+      "bytes": 7350680,
+      "sha256": "f258a86e51935006e37dcb4b0016abb951c2192fabeb81992df3f9b5850e7b2a"
+    },
+    {
+      "path": "data/historical/Daymet-V4R1/2024.parquet",
+      "bytes": 7388940,
+      "sha256": "52167b9997fbf37680a784bdfb60e47cca2766803f9c0f4d4eb5354fa06634a1"
+    },
+    {
+      "path": "data/historical/Daymet-V4R1/2025.parquet",
+      "bytes": 3517270,
+      "sha256": "fe71ecbf44af2974b9d071ce1f26af528656b74e1c62ebf99bbdf7d2d233d633"
+    },
+    {
+      "path": "data/historical/PRISM-4km-bulk/2014.parquet",
+      "bytes": 742853,
+      "sha256": "4dbd38b603e7573af4b8b1f298741de647df14337f3a20ee8030d62d9fd9b311"
+    },
+    {
+      "path": "data/historical/PRISM-4km-bulk/2015.parquet",
+      "bytes": 1797545,
+      "sha256": "cfb64988825ef7079e2b62779b62a4f336c9e52735107122f33a501847201616"
+    },
+    {
+      "path": "data/historical/PRISM-4km-bulk/2016.parquet",
+      "bytes": 1792525,
+      "sha256": "243f925abb2dff640b05dd66a2493e4bd9db4199aa6c385abe9e4b50fb6cc391"
+    },
+    {
+      "path": "data/historical/PRISM-4km-bulk/2017.parquet",
+      "bytes": 1809188,
+      "sha256": "a5126de7c4ab99c153ab7026964826fc90ba4022fe2efd21dfcbc6cf54f2023a"
+    },
+    {
+      "path": "data/historical/PRISM-4km-bulk/2018.parquet",
+      "bytes": 1792972,
+      "sha256": "fd03b4ec09f73111233b48d2cb70e2d5be199e231f57fe09afc30a8ef823d26f"
+    },
+    {
+      "path": "data/historical/PRISM-4km-bulk/2019.parquet",
+      "bytes": 1798047,
+      "sha256": "d27aad7ab19d3681b7af132006ba7af7adeee9252cc524726d2db8591a391c2d"
+    },
+    {
+      "path": "data/historical/PRISM-4km-bulk/2020.parquet",
+      "bytes": 1790217,
+      "sha256": "1cb5aee6ef117228af7470cd2f8710b5044ce804ee8324cb6b338a8d94084a09"
+    },
+    {
+      "path": "data/historical/PRISM-4km-bulk/2021.parquet",
+      "bytes": 1795626,
+      "sha256": "7a730a2ce80ec06477fe725475643043aec18aaa8dbcf7681759df769991e0de"
+    },
+    {
+      "path": "data/historical/PRISM-4km-bulk/2022.parquet",
+      "bytes": 1814606,
+      "sha256": "cd46352397ae444dbf6dce9273d5f8c137db8e1737fee6bf4433eec343c5da6e"
+    },
+    {
+      "path": "data/historical/PRISM-4km-bulk/2023.parquet",
+      "bytes": 1807952,
+      "sha256": "71981ae14dcf0378de6a80e70072e7abd4b203b236bd3e885167a79576e00103"
+    },
+    {
+      "path": "data/historical/PRISM-4km-bulk/2024.parquet",
+      "bytes": 1796271,
+      "sha256": "be6948af9e2cd2d419b4e97b39855be421e5976db1697ec57d245801a2eee9cd"
+    },
+    {
+      "path": "data/historical/PRISM-4km-bulk/2025.parquet",
+      "bytes": 881583,
+      "sha256": "92e407d1bdbf1e7592a8c7e8d08d7fd36c55b8596f8c352e2578a22e09173ffe"
+    },
+    {
+      "path": "data/school_heat_profiles.parquet",
+      "bytes": 15825135,
+      "sha256": "0c444369e1d9ecf02aa3cabf49acdae9e96cd20a2302c9bc29f38f62856c398b"
+    },
+    {
+      "path": "data/source_comparison.parquet",
+      "bytes": 5646522,
+      "sha256": "bbf3218852b49ae2e0e91bb9896e42ce4d86fd69bbd1fbdf976cf2ed54b8ef6e"
+    }
+  ]
+}

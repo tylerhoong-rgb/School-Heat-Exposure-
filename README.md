@@ -1,144 +1,91 @@
-# California School Heat Data
+# California School Heat Exposure
 
-A local Python + SQLite pipeline for collecting daily PRISM temperature rasters, sampling every active California public elementary school, and exporting heat metrics. This is the data phase of the school heat exposure project. No server or dashboard is needed.
+A historical temperature and school-demographics database for **5,842 active California public elementary schools**, covering **school years 2014–15 through 2024–25**. The project converts daily PRISM and Daymet temperatures into school-level heat metrics and links them to matching annual enrollment, race/ethnicity and student poverty data.
 
-## Included data and scope
+See [data/BUILD_REPORT.md](data/BUILD_REPORT.md) for the verified data counts and coverage, [HISTORICAL_DATA.md](HISTORICAL_DATA.md) for methods and limitations, and [data/demographics/join_coverage.csv](data/demographics/join_coverage.csv) for annual demographic match rates.
 
-The recommended main period is school years 2014–15 through 2024–25; see `TIME_RANGE.md` for the cross-source assessment.
+## Included data
 
-See `data/BUILD_REPORT.md` for the actual dates and record counts included in this delivery. A short verification snapshot is not a completed historical backfill.
+| Dataset | Contents |
+|---|---|
+| PRISM historical temperatures | Daily minimum/maximum temperatures at the 2,092 distinct 4 km grid cells covering the schools |
+| Daymet historical temperatures | Daily minimum/maximum temperatures at 5,817 distinct requested coordinates, extracted from the 1 km grid |
+| Annual demographics | Enrollment, race/ethnicity, gender, and official FRPM counts/fractions matched by CDS code and academic year |
+| Annual heat metrics | Days reaching 90°F, 95°F and 100°F; average and peak temperatures; consecutive hot days; hot spells; coverage |
+| Joined heat profiles | Annual heat metrics and demographic attributes in one school/year/source/threshold table |
+| Source comparison | PRISM–Daymet differences calculated with matching calendar dates |
+| Original verification snapshot | The earlier ten-date SQLite database, retained separately from the historical database |
 
-The school population is the current CDE public-school directory, filtered to `StatusType=Active` and `SOC` 60 or 61. Charter schools remain included. CDE classifies K–12 combination schools separately (SOC 65); they are outside this elementary-school definition. Schools with absent or invalid coordinates remain in the database with explicit missing observations. CDS codes are TEXT to preserve leading zeros.
+Daily historical data run continuously from **August 1, 2014 through June 30, 2025**. Annual metrics summarize August–June calendar windows, including weekends and holidays. These are historical conditions at today's school locations; they do not reconstruct past school operations or actual student attendance.
 
-Historical temperatures describe exposure at **today's listed school coordinates**. This is not a reconstruction of historical school openings, closures, relocations, or enrollment. Virtual schools are not removed by this filter; a listed administrative address may not represent student exposure.
+## Open and query the database
 
-## Setup on Windows
-
-Extract the ZIP, open this folder in VS Code, and open its terminal. Python 3.11 or newer is recommended.
+Install Python 3.11 or newer. In a terminal opened in this repository:
 
 ```powershell
 py -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python historical_database.py --sql "SELECT source, COUNT(*) FROM daily_temperature GROUP BY source"
 ```
 
-All commands below run in the extracted folder. On macOS/Linux use `python3` for setup and `.venv/bin/python` afterward.
+On macOS/Linux, use `python3` to create the environment and `.venv/bin/python` afterward.
 
-## Use the supplied database
+The physical historical database uses compact Parquet tables. The query command opens DuckDB views named `schools`, `school_cells`, `grid_daily`, `daily_temperature`, `annual_demographics`, `annual_heat_metrics` and `school_heat_profiles`. No database server is required.
 
-Open `data/heat.sqlite` with a SQLite viewer, or open the exported metrics CSV in Excel. Run an explicit period summary with:
+Export a selected set of joined profiles to Excel-compatible CSV:
 
 ```powershell
-.venv\Scripts\python pipeline.py metrics --start 2024-09-01 --end 2024-09-07 --output data/historical_metrics.csv
+.venv\Scripts\python historical_database.py --sql "SELECT * FROM school_heat_profiles WHERE school_year='2024-25' AND threshold_f=95" --output profiles_2024_25_95F.csv
 ```
 
-## Collect more temperature dates
-
-This example downloads one additional week, extracting both minimum and maximum temperature for all schools. Each national raster is downloaded once for all schools, and duplicate school pixels are sampled once. Downloads are cached. The default resolution is 4 km; `--resolution 800m` creates a separate source series.
-
-```powershell
-.venv\Scripts\python pipeline.py prism --start 2024-09-08 --end 2024-09-14
-.venv\Scripts\python pipeline.py metrics --start 2024-09-01 --end 2024-09-14 --output data/september_partial.csv
-```
-
-Choose a historical year range before running a large backfill. Long periods download two CONUS rasters per day and can consume many GB. The routine is sequential. Repeating a command uses cached rasters and skips hashes already imported. A failed raster does not cancel successful imports; the command exits with an error and records failures in `data/failures.json`. Resolve those failures before calling a period complete.
-
-For recent dates, rerun the desired date window with `--refresh` when updated provider data are needed. PRISM revises recent grids over approximately six months. Avoid refreshing the same file more than twice in 24 hours, in accordance with PRISM download limits. This code does not automatically schedule updates or check the provider's release-date API. The database retains previous imported revisions and exposes the most recently imported revision in its views.
-
-## Rebuild from an empty database
-
-The CDE snapshot file is included so a rebuild uses the same geography.
-
-```powershell
-.venv\Scripts\python pipeline.py --db data/rebuilt.sqlite schools --file data/raw/pubschls.txt
-.venv\Scripts\python pipeline.py --db data/rebuilt.sqlite prism --start 2024-09-01 --end 2024-09-07
-```
-
-A changed CDE snapshot requires a new database, preserving the relationship between temperatures and school locations. To collect a fresh directory, use a new database and `schools --refresh`.
-
-## How raster temperature becomes a school record
-
-1. Read daily PRISM Tmin and Tmax grids with Rasterio/GDAL.
-2. Transform each school longitude/latitude (WGS84) into the raster coordinate reference system.
-3. Select the raster cell containing the point. This is point sampling, not a campus-area average or interpolation.
-4. Apply raster scale/offset metadata, then convert declared units into Celsius.
-5. Mark missing pixels, invalid coordinates, locations outside the raster, and implausible temperatures as missing with a reason. The broad QC range is −90°C to 65°C.
-6. Save observations with the source, date, raw-file SHA-256, retrieval time, raster CRS, grid resolution, and cell row/column. Raw provider archives contain further model/version information.
-7. Calculate metrics over every calendar date in the requested inclusive period. Missing days interrupt consecutive-day runs.
-
-## Metrics
-
-Each CSV row represents a school, source, explicit date window, and temperature threshold. Thresholds are exploratory and configurable, not clinical or official school closure criteria.
-
-| Field | Definition |
-|---|---|
-| `expected_days` | Number of calendar days in the inclusive requested period |
-| `valid_tmax_days` | Days with a usable daily maximum |
-| `valid_pair_days` | Days with usable Tmin and Tmax |
-| `coverage_fraction` | Valid Tmax days / expected days |
-| `hot_days_observed` | Days with Tmax greater than or equal to the threshold |
-| `hot_day_fraction` | Observed hot days / valid Tmax days |
-| `mean_tmax_c` | Arithmetic mean of valid daily maxima |
-| `mean_midpoint_temperature_c` | Mean of (Tmin + Tmax) / 2 on valid paired days; an estimate, not an hourly mean |
-| `peak_tmax_c` | Highest valid daily maximum |
-| `longest_hot_run_days` | Longest consecutive run meeting the threshold |
-| `hot_spell_events_observed` | Number of runs of at least the minimum length (default 3 days) |
-| `hot_spell_days_observed` | Total days in those qualifying runs |
-| `complete_period` | 1 only when every requested day has valid Tmax |
-
-If a supplied Tmin exceeds Tmax, both are excluded from summaries for that date; raw observations remain available for review. No-data periods produce blank heat counts, not false zeros. Observed counts are not scaled up to fill missing dates. Spell counts can be truncated at the requested boundaries or by missing days; an incomplete period cannot establish a complete-period event count.
-
-Default thresholds are 90°F (32.222…°C), 95°F (35°C), and 100°F (37.777…°C). Override them with `--thresholds 85 90 95`; change spell length with `--run-length 4`.
-
-A school-year calendar window can be requested explicitly, for example August 1 through June 30. This includes weekends and holidays. Actual attendance-day exposure requires school-specific instructional calendars, which are not included. Multi-year changes and baseline anomalies should be calculated only after comparable complete historical periods have been collected. Air temperature rasters do not measure classroom, pavement, shade, humidity-adjusted heat index, or WBGT.
-
-## SQLite tables and views
-
-| Object | Contents |
-|---|---|
-| `schools` | School identifiers, names, district/county, coordinates, coordinate QC, directory hash |
-| `assets` | One record per imported daily raster revision, source, variable, provenance |
-| `observations` | School/cell temperatures and quality reasons for each asset |
-| `latest_observations` | Most recently imported asset revision for each school/source/variable/date |
-| `daily_temperature` | Daily paired Tmax/Tmin values by school and source |
-
-Example queries:
+For an individual school, use its 14-digit CDS code:
 
 ```sql
-SELECT school_id, name, county FROM schools ORDER BY county, name;
-SELECT * FROM daily_temperature WHERE school_id = 'YOUR_14_DIGIT_CDS_CODE' ORDER BY source, date;
-SELECT source, MIN(date), MAX(date), COUNT(*) FROM assets GROUP BY source;
-SELECT quality, COUNT(*) FROM observations GROUP BY quality;
+SELECT date, source, tmin_c, tmax_c
+FROM daily_temperature
+WHERE school_id='YOUR_14_DIGIT_CDS_CODE'
+ORDER BY source, date;
 ```
 
-The underlying SQLite schema is intentionally small. Metrics are reproducible CSV exports rather than a mutable table whose threshold/date definitions could become ambiguous. Close SQLite viewers before copying or replacing a live database.
+## Rebuild and validate
 
-## Other rasters and Daymet
-
-A generic importer accepts a georeferenced single-band daily GeoTIFF or BIL (or a ZIP containing exactly one). Specify its units and a unique source identifier:
+The completed tables are included; querying them does not require downloading the providers' source files again. To reproduce collection and calculation:
 
 ```powershell
-.venv\Scripts\python pipeline.py raster --file path/to/daily_tmax.tif --source custom-grid-v1 --variable tmax --date 2024-09-01 --units C --url https://provider.example/data
+.venv\Scripts\python run_historical.py
 ```
 
-PRISM automatic collection is implemented and validated in this version. Automatic Daymet NetCDF ingestion is not implemented. Do not pass an annual multiband/NetCDF file to the daily importer. Daymet can be added through a dedicated adapter; it must retain its own source/version and calendar. Daymet includes February 29 but omits December 31 in leap years. Never combine or average PRISM and Daymet records silently.
+This resumes/downloads missing public-source responses into a sibling `heat-cache` folder, harmonizes demographics, writes temperature partitions, rebuilds metrics and validates results. Collection takes time and downloads substantial data. The cache is excluded from Git.
 
-## Tests
+To recalculate only the metrics and validate already-collected data:
 
 ```powershell
+.venv\Scripts\python historical_database.py --build-metrics --compare-sources
+.venv\Scripts\python validate_historical.py
 .venv\Scripts\python -m pip install pytest
 .venv\Scripts\python -m pytest -q
 ```
 
-Tests use tiny synthetic rasters to verify cell selection, unit conversion, nodata, revisions, school filters, missing coverage, threshold equality, leap days, and hot-spell boundaries. Real-data checks and actual snapshot coverage are recorded in `data/BUILD_REPORT.md`.
+## Interpretation
+
+- Daymet omits December 31 in leap years while retaining February 29. Coverage fields distinguish its calendar from the Gregorian calendar; cross-source comparisons exclude those dates from both products.
+- PRISM's bulk extraction reports to 0.1°C and Daymet to 0.01°C. Resolution, rounding and day-definition differences can affect threshold counts.
+- Missing or suppressed demographic data remain missing. Newer schools often lack records in earlier years. Do not replace missing values with zero.
+- CDE changed its enrollment file structure in 2023–24. TK and adult-enrollment treatment differ across structures; the data retain the definition used.
+- The current school cohort uses CDE elementary-school codes 60/61, including charters. K–12 combination schools are a separate category. School locations and administrative addresses are not individual student exposures.
+- Heat metrics describe modeled outdoor air temperature, not classroom conditions, pavement temperatures, heat index or WBGT. The exploratory thresholds are not school closure criteria.
+
+## Earlier snapshot and recent collection
+
+`data/heat.sqlite`, `data/historical_metrics.csv`, and `data/recent_metrics.csv` are the original September 1–7, 2024 and December 14–16, 2026 verification snapshot. They remain available for the smaller SQLite learning workflow. See [SNAPSHOT_PIPELINE.md](SNAPSHOT_PIPELINE.md) for its commands. They do not contain the full historical backfill.
 
 ## Sources
 
-- CDE directory downloads: https://www.cde.ca.gov/ds/si/ds/pubschls.asp
-- CDE fields and school codes: https://www.cde.ca.gov/ds/si/ds/fspubschls.asp
-- PRISM data: https://prism.oregonstate.edu/data/
-- PRISM current download service and limits: https://prism.oregonstate.edu/documents/PRISM_downloads_web_service.pdf
-- PRISM update calendar: https://prism.oregonstate.edu/calendar/
-- PRISM terms and required acknowledgments: https://prism.oregonstate.edu/terms/
-- Daymet calendar and spatial definitions: https://daymet.ornl.gov/overview
+- [PRISM bulk extraction](https://prism.oregonstate.edu/explorer/bulk.php)
+- [Daymet Single Pixel API](https://daymet.ornl.gov/single-pixel-tool-guide)
+- [CDE school directory](https://www.cde.ca.gov/ds/si/ds/pubschls.asp)
+- [CDE historical enrollment](https://www.cde.ca.gov/ds/ad/fileshistenr8122.asp)
+- [CDE Census Day enrollment](https://www.cde.ca.gov/ds/ad/filesenrcensus.asp)
+- [CDE official FRPM data](https://www.cde.ca.gov/ds/ad/filessp.asp)
 
-When publishing results, acknowledge the providers under their current terms and include retrieval dates, raster resolution, school selection, threshold definitions, and completeness. The original PRISM raster archives remain downloadable from their recorded URLs.
+Provider URLs, response/file hashes and retrieval information accompany the data. See [HISTORICAL_DATA.md](HISTORICAL_DATA.md) for field definitions, calendar handling and acknowledgment guidance.

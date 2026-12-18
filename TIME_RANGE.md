@@ -1,3 +1,5 @@
+> Implementation update: the recommended historical collection, annual demographic joins and Daymet ingestion are now complete. See `data/BUILD_REPORT.md` for the final verified coverage. The original ten-date SQLite snapshot remains separate.
+
 # Recommended study period
 
 Checked December 17, 2026.
