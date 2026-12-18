@@ -75,6 +75,10 @@ To recalculate only the metrics and validate already-collected data:
 - The current school cohort uses CDE elementary-school codes 60/61, including charters. K–12 combination schools are a separate category. School locations and administrative addresses are not individual student exposures.
 - Heat metrics describe modeled outdoor air temperature, not classroom conditions, pavement temperatures, heat index or WBGT. The exploratory thresholds are not school closure criteria.
 
+## Future heat projections
+
+The [projection methods and comparison](PROJECTIONS.md) describe the custom PRISM model, its LOCA2 climate inputs, and evaluation on held-out school years. The `school_heat_projections` view supplies average hot days, change from baseline, and model spread for 2035–36 through 2054–55 under SSP2-4.5 and SSP3-7.0.
+
 ## Recent PRISM coverage
 
 Daily PRISM coverage continues from July 1, 2025 through December 16, 2026 for all 5,842 schools. Query these temperatures through `daily_temperature` with `source = 'PRISM-4km-bulk'`. The [validation report](data/recent_prism/validation.json) records the downloaded responses, file checksums, and coverage. PRISM revises recent grids for about six months. See the [provider update calendar](https://prism.oregonstate.edu/calendar/).

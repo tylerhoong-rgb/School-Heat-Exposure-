@@ -1,0 +1,7 @@
+model,scenario,loca2_reference_mean_tmax_c,loca2_future_mean_tmax_c,loca2_change_c,custom_reference_mean_tmax_c,custom_future_mean_tmax_c,custom_change_c
+access-cm2,ssp245,23.6458,24.8860,1.2401,22.6656,23.9056,1.2400
+access-cm2,ssp370,23.8558,25.0626,1.2068,22.6656,23.8724,1.2068
+ec-earth3,ssp245,23.6378,24.4839,0.8461,22.6656,23.5118,0.8462
+ec-earth3,ssp370,24.1682,24.6546,0.4864,22.6656,23.1519,0.4863
+mpi-esm1-2-hr,ssp245,23.4014,23.8251,0.4236,22.6656,23.0892,0.4237
+mpi-esm1-2-hr,ssp370,23.2454,24.1941,0.9487,22.6656,23.6143,0.9487

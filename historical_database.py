@@ -44,6 +44,11 @@ def open_database(root=ROOT, *, include_recent=True):
     if include_recent and recent_metrics.exists():
         path=str(recent_metrics).replace("'","''")
         db.execute(f"CREATE VIEW recent_prism_heat_metrics AS SELECT * FROM read_parquet('{path}')")
+    for table in ('school_heat_projections', 'heat_projections_by_model', 'loca2_temperature_comparison'):
+        projection = root / 'data/projections' / f'{table}.parquet'
+        if projection.exists():
+            path = str(projection).replace("'", "''")
+            db.execute(f"CREATE VIEW {table} AS SELECT * FROM read_parquet('{path}')")
     return db
 
 
