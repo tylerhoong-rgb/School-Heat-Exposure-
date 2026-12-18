@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Melt Map</title>
+<meta name="description" content="An interactive heat map for kids. Every public elementary school in California is an ice pop, and every hot day melts it a little more.">
+<meta name="theme-color" content="#0B57C9">
+<meta property="og:title" content="Melt Map: how melty is your school?">
+<meta property="og:description" content="Every public elementary school in California is an ice pop. Hot days melt it. Find yours.">
+<meta property="og:image" content="https://nothing17777.github.io/melt-map/share.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body data-page="map">
+<a class="skip" href="#find">Skip to school search</a>
+<header>
+  <a class="brand" href="./">Melt Map</a>
+  <nav aria-label="Pages">
+    <button data-go="map" aria-current="page">Map</button>
+    <button data-go="movie">Day by day</button>
+    <button data-go="game">Guess game</button>
+    <button data-go="yard">Cool the yard</button>
+    <button data-go="jar">Stick jar <b id="jar-n">0</b></button>
+  </nav>
+  <button id="sound" aria-pressed="false">Sound off</button>
+  <button id="to-grown" data-go="grown">Grown-ups</button>
+</header>
+
+<main id="stage">
+  <canvas id="map" tabindex="0" aria-label="Map of California schools. Arrow keys move it, plus and minus zoom. Use the search box to open any school."></canvas>
+  <p id="loading" role="status">Unwrapping 5,842 schools…</p>
+  <div id="tip" hidden></div>
+  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" aria-label="Show all of California">All</button></div>
+
+  <section id="intro">
+    <h1>How melty is your school?</h1>
+    <p>Every elementary school here is an ice pop. Each hot day melts it a little more.</p>
+    <div class="combo">
+      <input id="find" type="text" role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type your school’s name" aria-label="Type your school’s name">
+      <ul id="find-list" role="listbox" hidden></ul>
+    </div>
+    <button id="lucky" class="link">Pick a surprise school</button>
+    <fieldset id="thr"><legend>A hot day reaches</legend>
+      <label><input type="radio" name="thr" value="90"><span>90°</span></label>
+      <label><input type="radio" name="thr" value="95" checked><span>95°</span></label>
+      <label><input type="radio" name="thr" value="100"><span>100°</span></label>
+    </fieldset>
+  </section>
+
+  <section id="key" aria-label="Melt levels: hot days in a school year"></section>
+
+  <section id="time" aria-label="Pick a school year"><p id="proj" hidden></p><button id="play" class="round" aria-label="Play all the years">Play</button><div id="years" class="stick"></div></section>
+
+  <section id="movie" aria-label="Day by day">
+    <div class="mv-top"><button id="mv-play" class="round">Play</button><div><strong id="mv-date"></strong><span id="mv-say"></span></div>
+      <div class="mv-btns"><select id="mv-year" aria-label="School year"></select><button id="mv-hot" class="chip">Jump to the hottest day</button></div></div>
+    <div class="ribbon"><canvas id="ribbon" aria-hidden="true"></canvas><input id="scrub" type="range" min="0" value="0" aria-label="Day of the school year"></div>
+    <div id="mv-key"></div>
+  </section>
+  <aside id="card" aria-live="polite" hidden></aside>
+</main>
+
+<section class="page" id="game" hidden></section>
+<section class="page" id="yard" hidden></section>
+<section class="page" id="jar" hidden></section>
+<section class="page" id="grown" hidden></section>
+<div id="toast" role="status"></div>
+<noscript>This map needs JavaScript to draw the schools.</noscript>
+</body>
+</html>
