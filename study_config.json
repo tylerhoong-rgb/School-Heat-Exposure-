@@ -1,0 +1,15 @@
+{
+  "recommended_main_analysis": {
+    "first_school_year": "2014-15",
+    "last_school_year": "2024-25",
+    "temperature_start": "2014-08-01",
+    "temperature_end": "2025-06-30",
+    "school_year_window": "August 1 through June 30; calendar proxy, not instructional dates",
+    "sources_to_compare": ["PRISM", "Daymet V4 R1"],
+    "demographics": "Match each school year to CDE annual enrollment and FRPM by CDS code",
+    "population": "Current active CDE elementary schools, SOC 60/61; historical fixed-location exposure"
+  },
+  "optional_climate_baseline": {"start": "1991-01-01", "end": "2020-12-31"},
+  "recent_layer": {"start": "2025-07-01", "end": "latest available PRISM day", "complete_year_comparison": false},
+  "status": "Recommendation only. Included database contains the ten verification dates listed in data/BUILD_REPORT.md; full backfill, Daymet ingestion and demographic joins are not yet completed."
+}

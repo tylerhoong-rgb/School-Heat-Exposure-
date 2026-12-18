@@ -1,0 +1,122 @@
+[
+  {
+    "archive": "prism_4km_tmax_20240901.zip",
+    "provider_info": {
+      "prism_tmax_us_25m_20240901.info.txt": "PRISM_DATASET_FILENAME: cai_tmax_us_us_30s_20240901.bil\nPRISM_DATASET_CREATE_DATE: 20250318\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.1-20230816-1307\nPRISM_DATASET_RELEASE_NUMBER: 8\nPRISM_DATASET_REMARKS: This grid was initially modeled with PRISM at 30-arc-second (~800-m) resolution to produce the source grid listed under PRISM_DATASET_FILENAME, on the date(s) listed under PRISM_DATASET_CREATE_DATE. This source grid was then upscaled to 2.5-arc-minute (~4-km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmax_20240902.zip",
+    "provider_info": {
+      "prism_tmax_us_25m_20240902.info.txt": "PRISM_DATASET_FILENAME: cai_tmax_us_us_30s_20240902.bil\nPRISM_DATASET_CREATE_DATE: 20250318\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.1-20230816-1307\nPRISM_DATASET_RELEASE_NUMBER: 8\nPRISM_DATASET_REMARKS: This grid was initially modeled with PRISM at 30-arc-second (~800-m) resolution to produce the source grid listed under PRISM_DATASET_FILENAME, on the date(s) listed under PRISM_DATASET_CREATE_DATE. This source grid was then upscaled to 2.5-arc-minute (~4-km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmax_20240903.zip",
+    "provider_info": {
+      "prism_tmax_us_25m_20240903.info.txt": "PRISM_DATASET_FILENAME: cai_tmax_us_us_30s_20240903.bil\nPRISM_DATASET_CREATE_DATE: 20250318\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.1-20230816-1307\nPRISM_DATASET_RELEASE_NUMBER: 8\nPRISM_DATASET_REMARKS: This grid was initially modeled with PRISM at 30-arc-second (~800-m) resolution to produce the source grid listed under PRISM_DATASET_FILENAME, on the date(s) listed under PRISM_DATASET_CREATE_DATE. This source grid was then upscaled to 2.5-arc-minute (~4-km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmax_20240904.zip",
+    "provider_info": {
+      "prism_tmax_us_25m_20240904.info.txt": "PRISM_DATASET_FILENAME: cai_tmax_us_us_30s_20240904.bil\nPRISM_DATASET_CREATE_DATE: 20250318\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.1-20230816-1307\nPRISM_DATASET_RELEASE_NUMBER: 8\nPRISM_DATASET_REMARKS: This grid was initially modeled with PRISM at 30-arc-second (~800-m) resolution to produce the source grid listed under PRISM_DATASET_FILENAME, on the date(s) listed under PRISM_DATASET_CREATE_DATE. This source grid was then upscaled to 2.5-arc-minute (~4-km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmax_20240905.zip",
+    "provider_info": {
+      "prism_tmax_us_25m_20240905.info.txt": "PRISM_DATASET_FILENAME: cai_tmax_us_us_30s_20240905.bil\nPRISM_DATASET_CREATE_DATE: 20250318\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.1-20230816-1307\nPRISM_DATASET_RELEASE_NUMBER: 8\nPRISM_DATASET_REMARKS: This grid was initially modeled with PRISM at 30-arc-second (~800-m) resolution to produce the source grid listed under PRISM_DATASET_FILENAME, on the date(s) listed under PRISM_DATASET_CREATE_DATE. This source grid was then upscaled to 2.5-arc-minute (~4-km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmax_20240906.zip",
+    "provider_info": {
+      "prism_tmax_us_25m_20240906.info.txt": "PRISM_DATASET_FILENAME: cai_tmax_us_us_30s_20240906.bil\nPRISM_DATASET_CREATE_DATE: 20250318\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.1-20230816-1307\nPRISM_DATASET_RELEASE_NUMBER: 8\nPRISM_DATASET_REMARKS: This grid was initially modeled with PRISM at 30-arc-second (~800-m) resolution to produce the source grid listed under PRISM_DATASET_FILENAME, on the date(s) listed under PRISM_DATASET_CREATE_DATE. This source grid was then upscaled to 2.5-arc-minute (~4-km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmax_20240907.zip",
+    "provider_info": {
+      "prism_tmax_us_25m_20240907.info.txt": "PRISM_DATASET_FILENAME: cai_tmax_us_us_30s_20240907.bil\nPRISM_DATASET_CREATE_DATE: 20250318\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.1-20230816-1307\nPRISM_DATASET_RELEASE_NUMBER: 8\nPRISM_DATASET_REMARKS: This grid was initially modeled with PRISM at 30-arc-second (~800-m) resolution to produce the source grid listed under PRISM_DATASET_FILENAME, on the date(s) listed under PRISM_DATASET_CREATE_DATE. This source grid was then upscaled to 2.5-arc-minute (~4-km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmax_20261214.zip",
+    "provider_info": {
+      "prism_tmax_us_25m_20261214.info.txt": "PRISM_DATASET_FILENAME: prism_tmax_us_25m_20261214.tif\nPRISM_DATASET_CREATE_DATE: 20261215-0417\nPRISM_SOURCE_FILENAME: cai_tmax_us_us_30s_20261214.bil\nPRISM_SOURCE_CREATE_DATE: 20261215-0325\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.2-20250715-1813\nPRISM_DATASET_RELEASE_NUMBER: 1\nPRISM_DATASET_REMARKS: This grid was developed in two steps: (1) temperature data were modeled with PRISM at 30-arc-second (~800m) resolution to produce the source grid(s) listed under PRISM_SOURCE_FILENAME, on the date(s) listed under PRISM_SOURCE_CREATE_DATE; and (2) This source grid was then upscaled to 2.5-arc-minute(~ 4km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmax_20261215.zip",
+    "provider_info": {
+      "prism_tmax_us_25m_20261215.info.txt": "PRISM_DATASET_FILENAME: prism_tmax_us_25m_20261215.tif\nPRISM_DATASET_CREATE_DATE: 20261216-0416\nPRISM_SOURCE_FILENAME: cai_tmax_us_us_30s_20261215.bil\nPRISM_SOURCE_CREATE_DATE: 20261216-0325\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.2-20250715-1813\nPRISM_DATASET_RELEASE_NUMBER: 1\nPRISM_DATASET_REMARKS: This grid was developed in two steps: (1) temperature data were modeled with PRISM at 30-arc-second (~800m) resolution to produce the source grid(s) listed under PRISM_SOURCE_FILENAME, on the date(s) listed under PRISM_SOURCE_CREATE_DATE; and (2) This source grid was then upscaled to 2.5-arc-minute(~ 4km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmax_20261216.zip",
+    "provider_info": {
+      "prism_tmax_us_25m_20261216.info.txt": "PRISM_DATASET_FILENAME: prism_tmax_us_25m_20261216.tif\nPRISM_DATASET_CREATE_DATE: 20261217-0416\nPRISM_SOURCE_FILENAME: cai_tmax_us_us_30s_20261216.bil\nPRISM_SOURCE_CREATE_DATE: 20261217-0326\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.2-20250715-1813\nPRISM_DATASET_RELEASE_NUMBER: 1\nPRISM_DATASET_REMARKS: This grid was developed in two steps: (1) temperature data were modeled with PRISM at 30-arc-second (~800m) resolution to produce the source grid(s) listed under PRISM_SOURCE_FILENAME, on the date(s) listed under PRISM_SOURCE_CREATE_DATE; and (2) This source grid was then upscaled to 2.5-arc-minute(~ 4km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmin_20240901.zip",
+    "provider_info": {
+      "prism_tmin_us_25m_20240901.info.txt": "PRISM_DATASET_FILENAME: cai_tmin_us_us_30s_20240901.bil\nPRISM_DATASET_CREATE_DATE: 20250318\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.1-20230816-1307\nPRISM_DATASET_RELEASE_NUMBER: 8\nPRISM_DATASET_REMARKS: This grid was initially modeled with PRISM at 30-arc-second (~800-m) resolution to produce the source grid listed under PRISM_DATASET_FILENAME, on the date(s) listed under PRISM_DATASET_CREATE_DATE. This source grid was then upscaled to 2.5-arc-minute (~4-km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmin_20240902.zip",
+    "provider_info": {
+      "prism_tmin_us_25m_20240902.info.txt": "PRISM_DATASET_FILENAME: cai_tmin_us_us_30s_20240902.bil\nPRISM_DATASET_CREATE_DATE: 20250318\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.1-20230816-1307\nPRISM_DATASET_RELEASE_NUMBER: 8\nPRISM_DATASET_REMARKS: This grid was initially modeled with PRISM at 30-arc-second (~800-m) resolution to produce the source grid listed under PRISM_DATASET_FILENAME, on the date(s) listed under PRISM_DATASET_CREATE_DATE. This source grid was then upscaled to 2.5-arc-minute (~4-km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmin_20240903.zip",
+    "provider_info": {
+      "prism_tmin_us_25m_20240903.info.txt": "PRISM_DATASET_FILENAME: cai_tmin_us_us_30s_20240903.bil\nPRISM_DATASET_CREATE_DATE: 20250318\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.1-20230816-1307\nPRISM_DATASET_RELEASE_NUMBER: 8\nPRISM_DATASET_REMARKS: This grid was initially modeled with PRISM at 30-arc-second (~800-m) resolution to produce the source grid listed under PRISM_DATASET_FILENAME, on the date(s) listed under PRISM_DATASET_CREATE_DATE. This source grid was then upscaled to 2.5-arc-minute (~4-km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmin_20240904.zip",
+    "provider_info": {
+      "prism_tmin_us_25m_20240904.info.txt": "PRISM_DATASET_FILENAME: cai_tmin_us_us_30s_20240904.bil\nPRISM_DATASET_CREATE_DATE: 20250318\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.1-20230816-1307\nPRISM_DATASET_RELEASE_NUMBER: 8\nPRISM_DATASET_REMARKS: This grid was initially modeled with PRISM at 30-arc-second (~800-m) resolution to produce the source grid listed under PRISM_DATASET_FILENAME, on the date(s) listed under PRISM_DATASET_CREATE_DATE. This source grid was then upscaled to 2.5-arc-minute (~4-km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmin_20240905.zip",
+    "provider_info": {
+      "prism_tmin_us_25m_20240905.info.txt": "PRISM_DATASET_FILENAME: cai_tmin_us_us_30s_20240905.bil\nPRISM_DATASET_CREATE_DATE: 20250318\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.1-20230816-1307\nPRISM_DATASET_RELEASE_NUMBER: 8\nPRISM_DATASET_REMARKS: This grid was initially modeled with PRISM at 30-arc-second (~800-m) resolution to produce the source grid listed under PRISM_DATASET_FILENAME, on the date(s) listed under PRISM_DATASET_CREATE_DATE. This source grid was then upscaled to 2.5-arc-minute (~4-km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmin_20240906.zip",
+    "provider_info": {
+      "prism_tmin_us_25m_20240906.info.txt": "PRISM_DATASET_FILENAME: cai_tmin_us_us_30s_20240906.bil\nPRISM_DATASET_CREATE_DATE: 20250318\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.1-20230816-1307\nPRISM_DATASET_RELEASE_NUMBER: 8\nPRISM_DATASET_REMARKS: This grid was initially modeled with PRISM at 30-arc-second (~800-m) resolution to produce the source grid listed under PRISM_DATASET_FILENAME, on the date(s) listed under PRISM_DATASET_CREATE_DATE. This source grid was then upscaled to 2.5-arc-minute (~4-km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmin_20240907.zip",
+    "provider_info": {
+      "prism_tmin_us_25m_20240907.info.txt": "PRISM_DATASET_FILENAME: cai_tmin_us_us_30s_20240907.bil\nPRISM_DATASET_CREATE_DATE: 20250318\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.1-20230816-1307\nPRISM_DATASET_RELEASE_NUMBER: 8\nPRISM_DATASET_REMARKS: This grid was initially modeled with PRISM at 30-arc-second (~800-m) resolution to produce the source grid listed under PRISM_DATASET_FILENAME, on the date(s) listed under PRISM_DATASET_CREATE_DATE. This source grid was then upscaled to 2.5-arc-minute (~4-km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmin_20261214.zip",
+    "provider_info": {
+      "prism_tmin_us_25m_20261214.info.txt": "PRISM_DATASET_FILENAME: prism_tmin_us_25m_20261214.tif\nPRISM_DATASET_CREATE_DATE: 20261215-0417\nPRISM_SOURCE_FILENAME: cai_tmin_us_us_30s_20261214.bil\nPRISM_SOURCE_CREATE_DATE: 20261215-0325\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.2-20250715-1813\nPRISM_DATASET_RELEASE_NUMBER: 1\nPRISM_DATASET_REMARKS: This grid was developed in two steps: (1) temperature data were modeled with PRISM at 30-arc-second (~800m) resolution to produce the source grid(s) listed under PRISM_SOURCE_FILENAME, on the date(s) listed under PRISM_SOURCE_CREATE_DATE; and (2) This source grid was then upscaled to 2.5-arc-minute(~ 4km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmin_20261215.zip",
+    "provider_info": {
+      "prism_tmin_us_25m_20261215.info.txt": "PRISM_DATASET_FILENAME: prism_tmin_us_25m_20261215.tif\nPRISM_DATASET_CREATE_DATE: 20261216-0416\nPRISM_SOURCE_FILENAME: cai_tmin_us_us_30s_20261215.bil\nPRISM_SOURCE_CREATE_DATE: 20261216-0325\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.2-20250715-1813\nPRISM_DATASET_RELEASE_NUMBER: 1\nPRISM_DATASET_REMARKS: This grid was developed in two steps: (1) temperature data were modeled with PRISM at 30-arc-second (~800m) resolution to produce the source grid(s) listed under PRISM_SOURCE_FILENAME, on the date(s) listed under PRISM_SOURCE_CREATE_DATE; and (2) This source grid was then upscaled to 2.5-arc-minute(~ 4km) resolution with a Gaussian filter.\n"
+    }
+  },
+  {
+    "archive": "prism_4km_tmin_20261216.zip",
+    "provider_info": {
+      "prism_tmin_us_25m_20261216.info.txt": "PRISM_DATASET_FILENAME: prism_tmin_us_25m_20261216.tif\nPRISM_DATASET_CREATE_DATE: 20261217-0416\nPRISM_SOURCE_FILENAME: cai_tmin_us_us_30s_20261216.bil\nPRISM_SOURCE_CREATE_DATE: 20261217-0326\nPRISM_DATASET_TYPE: an91/r2112\nPRISM_DATASET_VERSION: D2\nPRISM_CODE_VERSION: 16.2-20250715-1813\nPRISM_DATASET_RELEASE_NUMBER: 1\nPRISM_DATASET_REMARKS: This grid was developed in two steps: (1) temperature data were modeled with PRISM at 30-arc-second (~800m) resolution to produce the source grid(s) listed under PRISM_SOURCE_FILENAME, on the date(s) listed under PRISM_SOURCE_CREATE_DATE; and (2) This source grid was then upscaled to 2.5-arc-minute(~ 4km) resolution with a Gaussian filter.\n"
+    }
+  }
+]
