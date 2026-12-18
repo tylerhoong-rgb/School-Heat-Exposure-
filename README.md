@@ -1,5 +1,15 @@
 # California School Heat Exposure
 
+## Team
+
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/tylerhoong-rgb"><img src="https://github.com/tylerhoong-rgb.png?size=160" width="80" alt="tylerhoong-rgb"><br><b>tylerhoong-rgb</b></a><br>Repository</td>
+    <td align="center"><a href="https://github.com/nothing17777"><img src="https://github.com/nothing17777.png?size=160" width="80" alt="nothing17777"><br><b>nothing17777</b></a><br>Melt Map website</td>
+    <td align="center"><a href="https://github.com/RaftlyH"><img src="https://github.com/RaftlyH.png?size=160" width="80" alt="RaftlyH"><br><b>RaftlyH</b></a><br>Kaggle dataset</td>
+  </tr>
+</table>
+
 A historical temperature and school-demographics database for **5,842 active California public elementary schools**, covering **school years 2014–15 through 2024–25**. The project converts daily PRISM and Daymet temperatures into school-level heat metrics and links them to matching annual enrollment, race/ethnicity and student poverty data.
 
 See [data/BUILD_REPORT.md](../data/BUILD_REPORT.md) for the verified data counts and coverage, [HISTORICAL_DATA.md](HISTORICAL_DATA.md) for methods and limitations, and [data/demographics/join_coverage.csv](../data/demographics/join_coverage.csv) for annual demographic match rates.
